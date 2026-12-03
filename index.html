@@ -1171,7 +1171,7 @@ body.gost-mod .btn-delete {
         <span class="user-icon">👤</span>
         <span id="current-user-display" style="font-size:13px;font-weight:600;color:#fff;cursor:pointer;min-width:60px;display:inline-block" onclick="promptChangeUser()" title="Klikni za promjenu imena">Ivana</span>
       </div>
-      <div class="stat-pill" id="totalPill">70 projekta</div>
+      <div class="stat-pill" id="totalPill">71 projekta</div>
       <button class="btn-backup" onclick="preuzmiAplikaciju()" title="Spremi aplikaciju kao HTML datoteku">⬇️ Preuzmi .html</button>
       <button class="btn-backup" onclick="izvozSigurnosnuKopiju()" title="Spremi sve podatke u JSON datoteku">💾 Kopija</button>
       <button class="btn-backup btn-uvoz" onclick="document.getElementById('uvoz-input').click()" title="Učitaj podatke iz JSON datoteke">📂 Uvezi</button>
@@ -1183,7 +1183,7 @@ body.gost-mod .btn-delete {
       <button onclick="openDinamikaTab()" oncontextmenu="event.preventDefault();promijeniDinamikaUrl()" title="Otvori Dinamiku projekata (desni klik: promijeni poveznicu)" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:#1a4a8a;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;margin-right:6px">
   📋 Otvori Dinamiku
 </button>
-<button class="btn-archive-toggle" id="btnArchiveToggle" onclick="toggleArchiveView()" title="Završeni i obustavljeni projekti">✅ Završeni <span id="archiveCount" style="background:rgba(0,0,0,.15);border-radius:10px;padding:1px 7px;font-size:11px;margin-left:2px">0</span><span id="archiveCountObust" title="Obustavljeni projekti" style="display:none;background:#e2e8f0;color:#475569;border-radius:10px;padding:1px 7px;font-size:11px;margin-left:4px">✖ 0</span></button>
+<button class="btn-archive-toggle" id="btnArchiveToggle" onclick="toggleArchiveView()" title="Završeni i obustavljeni projekti">✅ Završeni <span id="archiveCount" style="background:rgba(0,0,0,.15);border-radius:10px;padding:1px 7px;font-size:11px;margin-left:2px">8</span><span id="archiveCountObust" title="Obustavljeni projekti" style="background: rgb(226, 232, 240); color: rgb(71, 85, 105); border-radius: 10px; padding: 1px 7px; font-size: 11px; margin-left: 4px;">✖ 3</span></button>
 <button class="btn-new" onclick="openModal()">＋ Novi projekt</button>
     </div>
   </div>
@@ -1211,8 +1211,10 @@ body.gost-mod .btn-delete {
     <option value="odustajanje">Obustavljeno</option>
     <option value="ostalo">Ostalo (slobodni unos)</option>
     <option value="rok_istekao" style="display:none">Rok istekao</option>
+    <option value="rok_istekao_kap">⏰ Probijen rok – kapitalni (K)</option>
+    <option value="rok_istekao_gu">⏰ Probijen rok – naši projekti</option>
   </select>
-  <select class="filter-select" id="filterNositelj" onchange="render()"><option value="">Svi nositelji</option><option value="GU za izgradnju">GU za izgradnju</option><option value="GU za izgradnju + GUSZBOI">GU za izgradnju + GUSZBOI</option><option value="GU za izgradnju - kapitalne investicije">GU za izgradnju - kapitalne investicije</option><option value="GUSZBOI">GUSZBOI</option><option value="Ustanove">Ustanove</option></select>
+  <select class="filter-select" id="filterNositelj" onchange="render()"><option value="">Svi nositelji</option><option value="GU za izgradnju">GU za izgradnju</option><option value="GU za izgradnju + GUSZBOI">GU za izgradnju + GUSZBOI</option><option value="GU za izgradnju - kapitalne investicije">GU za izgradnju - kapitalne investicije</option><option value="GUSZBOI">GUSZBOI</option><option value="Ustanova">Ustanova</option><option value="Ustanove">Ustanove</option></select>
   <select class="sort-select" id="sortBy" onchange="render()">
     <option value="">Svi projekti</option>
     <option value="guszboi">Samo GUSZBOI projekti</option>
@@ -1223,23 +1225,23 @@ body.gost-mod .btn-delete {
     <option value="ustanova">Sortiraj: po ustanovi</option>
     <option value="odgovorna">Sortiraj: po voditelju projekta</option>
   </select>
-  <select class="sort-select" id="filterDso" onchange="render()" title="Filtriraj po ustanovi"><option value="">Sve ustanove</option><option value="(prenoćište za beskućnike)">(prenoćište Za Beskućnike)</option><option value="centar za autizam">Centar Za Autizam</option><option value="centar za dugotrajnu skrb - kajzerica">Centar Za Dugotrajnu Skrb - Kajzerica</option><option value="centar za rehabilitaciju silver">Centar Za Rehabilitaciju Silver</option><option value="dječja bolnica &quot;srebrnjak&quot;">Dječja Bolnica "srebrnjak"</option><option value="dso">DSO</option><option value="dso - dizala">Dso - Dizala</option><option value="dso – uređenje sanitarnih prostora">Dso – Uređenje Sanitarnih Prostora</option><option value="dso centar">Dso Centar</option><option value="dso centar, ksaver, medveščak, maksimir">Dso Centar, Ksaver, Medveščak, Maksimir</option><option value="dso dubrava">Dso Dubrava</option><option value="dso ksaver">Dso Ksaver</option><option value="dso maksimir">Dso Maksimir</option><option value="dso medveščak">Dso Medveščak</option><option value="dso park">Dso Park</option><option value="dso peščenica">Dso Peščenica</option><option value="dso prečko">Dso Prečko</option><option value="dso sesvetski kraljevec">Dso Sesvetski Kraljevec</option><option value="dso sv. ana">Dso Sv. Ana</option><option value="dso sv. josip">Dso Sv. Josip</option><option value="dso trešnjevka">Dso Trešnjevka</option><option value="dso trnje">Dso Trnje</option><option value="dz zagreb - centar">Dz Zagreb - Centar</option><option value="dz zagreb - istok">Dz Zagreb - Istok</option><option value="dz zagreb - zapad">Dz Zagreb - Zapad</option><option value="klinika za psihijatriju sveti ivan">Klinika Za Psihijatriju Sveti Ivan</option><option value="klinika za psihijatriju vrapče">Klinika Za Psihijatriju Vrapče</option><option value="kompleks špansko">Kompleks Špansko</option><option value="nastavni zavod za hitnu medicinu">Nastavni Zavod Za Hitnu Medicinu</option><option value="poliklinika za reumatske bolesti, fizikalnu medicinu i rehabilitaciju dr. drago čop">Poliklinika Za Reumatske Bolesti, Fizikalnu Medicinu I Rehabilitaciju Dr. Drago Čop</option><option value="psihijatrijska bolnica za djecu i mladež">Psihijatrijska Bolnica Za Djecu I Mladež</option><option value="specijalna bolnica za plućne bolesti">Specijalna Bolnica Za Plućne Bolesti</option><option value="specijalna bolnica za zaštitu djece s neurorazvojnim i motoričkim smetnjama">Specijalna Bolnica Za Zaštitu Djece S Neurorazvojnim I Motoričkim Smetnjama</option><option value="stomatološka poliklinika zagreb">Stomatološka Poliklinika Zagreb</option><option value="ustanova za sveobuhvatnu skrb tigrovi">Ustanova Za Sveobuhvatnu Skrb Tigrovi</option><option value="zdravstvene ustanove">Zdravstvene Ustanove</option></select>
-  <select class="sort-select" id="filterOsoba" onchange="render()" title="Filtriraj po odgovornoj osobi GUSZBOI (V = voditelj, S = suradnik)"><option value="">Sve odgovorne osobe</option></select>
+  <select class="sort-select" id="filterDso" onchange="render()" title="Filtriraj po ustanovi"><option value="">Sve ustanove</option><option value="(prenoćište za beskućnike)">(prenoćište Za Beskućnike)</option><option value="centar za autizam">Centar Za Autizam</option><option value="centar za dugotrajnu skrb - kajzerica">Centar Za Dugotrajnu Skrb - Kajzerica</option><option value="centar za rehabilitaciju silver">Centar Za Rehabilitaciju Silver</option><option value="dječja bolnica &quot;srebrnjak&quot;">Dječja Bolnica "srebrnjak"</option><option value="dso">Dso</option><option value="dso - dizala">Dso - Dizala</option><option value="dso – uređenje sanitarnih prostora">Dso – Uređenje Sanitarnih Prostora</option><option value="dso centar">Dso Centar</option><option value="dso centar, ksaver, medveščak, maksimir">Dso Centar, Ksaver, Medveščak, Maksimir</option><option value="dso dubrava">Dso Dubrava</option><option value="dso ksaver">Dso Ksaver</option><option value="dso maksimir">Dso Maksimir</option><option value="dso medveščak">Dso Medveščak</option><option value="dso park">Dso Park</option><option value="dso peščenica">Dso Peščenica</option><option value="dso prečko">Dso Prečko</option><option value="dso sesvetski kraljevec">Dso Sesvetski Kraljevec</option><option value="dso sv. ana">Dso Sv. Ana</option><option value="dso sv. josip">Dso Sv. Josip</option><option value="dso trešenjvka">Dso Trešenjvka</option><option value="dso trešnjevka">Dso Trešnjevka</option><option value="dso trnje">Dso Trnje</option><option value="dz zagreb - centar">Dz Zagreb - Centar</option><option value="dz zagreb - istok">Dz Zagreb - Istok</option><option value="dz zagreb - zapad">Dz Zagreb - Zapad</option><option value="klinika za psihijatriju sveti ivan">Klinika Za Psihijatriju Sveti Ivan</option><option value="klinika za psihijatriju vrapče">Klinika Za Psihijatriju Vrapče</option><option value="kompleks špansko">Kompleks Špansko</option><option value="nastavni zavod za hitnu medicinu">Nastavni Zavod Za Hitnu Medicinu</option><option value="poliklinika za reumatske bolesti, fizikalnu medicinu i rehabilitaciju dr. drago čop">Poliklinika Za Reumatske Bolesti, Fizikalnu Medicinu I Rehabilitaciju Dr. Drago Čop</option><option value="psihijatrijska bolnica za djecu i mladež">Psihijatrijska Bolnica Za Djecu I Mladež</option><option value="specijalna bolnica za plućne bolesti">Specijalna Bolnica Za Plućne Bolesti</option><option value="specijalna bolnica za zaštitu djece s neurorazvojnim i motoričkim smetnjama">Specijalna Bolnica Za Zaštitu Djece S Neurorazvojnim I Motoričkim Smetnjama</option><option value="stomatološka poliklinika zagreb">Stomatološka Poliklinika Zagreb</option><option value="suvag">Suvag</option><option value="ustanova za sveobuhvatnu skrb tigrovi">Ustanova Za Sveobuhvatnu Skrb Tigrovi</option><option value="zdravstvene ustanove">Zdravstvene Ustanove</option></select>
+  <select class="sort-select" id="filterOsoba" onchange="render()" title="Filtriraj po odgovornoj osobi GUSZBOI (V = voditelj, S = suradnik)"><option value="">Sve odgovorne osobe</option><option value="ASP">ASP — vodi 0, surađuje 2</option><option value="DA">DA — vodi 9, surađuje 12</option><option value="DČ">DČ — vodi 0, surađuje 3</option><option value="FK">FK — vodi 21, surađuje 3</option><option value="HB">HB — vodi 2, surađuje 0</option><option value="IK">IK — vodi 0, surađuje 2</option><option value="KV">KV — vodi 13, surađuje 12</option><option value="MP">MP — vodi 4, surađuje 1</option><option value="MŠK">MŠK — vodi 3, surađuje 0</option><option value="SČ">SČ — vodi 1, surađuje 0</option><option value="SŠ">SŠ — vodi 3, surađuje 0</option><option value="VS">VS — vodi 1, surađuje 14</option><option value="ZŠB">ZŠB — vodi 3, surađuje 0</option></select>
   <select class="sort-select" id="filterUloga" onchange="render()" title="Uloga odabrane osobe na projektu" style="display:none"><option value="">U bilo kojoj ulozi</option><option value="voditelj">Samo kao voditelj</option><option value="suradnik">Samo kao suradnik</option></select>
-  <select class="sort-select" id="filterGodina" onchange="render()" title="Godina pokretanja projekta"><option value="">Sve godine pokretanja</option></select>
-  <select class="sort-select" id="filterProracun" onchange="render()" title="Godina u kojoj projekt ima planirana sredstva u Proračunu GZ"><option value="">Svi proračuni (godina)</option></select>
+  <select class="sort-select" id="filterGodina" onchange="render()" title="Godina pokretanja projekta"><option value="">Sve godine pokretanja</option><option value="2024">Pokrenuto 2024. (1)</option><option value="2025">Pokrenuto 2025. (26)</option><option value="2026">Pokrenuto 2026. (33)</option></select>
+  <select class="sort-select" id="filterProracun" onchange="render()" title="Godina u kojoj projekt ima planirana sredstva u Proračunu GZ"><option value="">Svi proračuni (godina)</option><option value="2026">Proračun 2026. (54)</option></select>
   <div class="stats-bar">
     <span class="stat-chip" onclick="setFilter('')" id="sc-svi" style="background:#e2e8f0;color:#334155">Svi projekti</span>
-    <span class="stat-chip chip-aktiv" onclick="setFilter('aktivan')" id="sc-aktiv">Aktivni: 24</span>
-    <span class="stat-chip chip-pd" onclick="setFilter('izrada_pd')" id="sc-pd" style="background: rgb(224, 242, 254); color: rgb(3, 105, 161);">Izrada PD: 20</span>
-    <span class="stat-chip chip-ish" onclick="setFilter('ishodjenje')" id="sc-ish" style="background: rgb(254, 249, 195); color: rgb(133, 77, 14); display: none;">Ishođenje: 0</span>
-    <span class="stat-chip chip-jn" onclick="setFilter('jn')" id="sc-jn">Javna nabava: 12</span>
-    <span class="stat-chip chip-ceka" onclick="setFilter('ceka')" id="sc-ceka">Čeka: 8</span>
-    <span class="stat-chip chip-zavrs" onclick="setFilter('zavrsen')" id="sc-zavrs">Završeno: 5</span>
-    <span class="stat-chip" onclick="setFilter('jpt')" id="sc-jpt" style="background:#e0f2f1;color:#00695c;display:none"></span>
-    <span class="stat-chip" onclick="setFilter('odustajanje')" id="sc-odust" style="background:#eceff1;color:#455a64;display:none"></span>
-    <span class="stat-chip" onclick="setFilter('ostalo')" id="sc-ostalo" style="background:#f3e8ff;color:#6b21a8;display:none"></span>
-    <span class="stat-chip chip-prob" onclick="setFilter('problem')" id="sc-prob">Problem: 1</span>
+    <span class="stat-chip chip-aktiv" onclick="setFilter('aktivan')" id="sc-aktiv">Aktivni: 18</span>
+    <span class="stat-chip chip-pd" onclick="setFilter('izrada_pd')" id="sc-pd" style="background: rgb(224, 242, 254); color: rgb(3, 105, 161);">Izrada PD: 21</span>
+    <span class="stat-chip chip-ish" onclick="setFilter('ishodjenje')" id="sc-ish" style="background: rgb(254, 249, 195); color: rgb(133, 77, 14);">Ishođenje: 2</span>
+    <span class="stat-chip chip-jn" onclick="setFilter('jn')" id="sc-jn">Javna nabava: 9</span>
+    <span class="stat-chip chip-ceka" onclick="setFilter('ceka')" id="sc-ceka">Čeka: 4</span>
+    <span class="stat-chip chip-zavrs" onclick="setFilter('zavrsen')" id="sc-zavrs">Završeno: 8</span>
+    <span class="stat-chip" onclick="setFilter('jpt')" id="sc-jpt" style="background: rgb(224, 242, 241); color: rgb(0, 105, 92);">Javnoprav. tijela: 2</span>
+    <span class="stat-chip" onclick="setFilter('odustajanje')" id="sc-odust" style="background: rgb(236, 239, 241); color: rgb(69, 90, 100);">Obustavljeni: 3</span>
+    <span class="stat-chip" onclick="setFilter('ostalo')" id="sc-ostalo" style="background: rgb(243, 232, 255); color: rgb(107, 33, 168);">Ostalo: 4</span>
+    <span class="stat-chip chip-prob" onclick="setFilter('problem')" id="sc-prob">Problem: 0</span>
   </div>
 </div>
 
@@ -1251,7 +1253,7 @@ body.gost-mod .btn-delete {
     <div class="archive-header-icon">✅</div>
     <div>
       <div class="archive-header-title">Završeni i obustavljeni projekti</div>
-      <div class="archive-header-sub" id="archiveSubtitle">5 završenih projekata</div>
+      <div class="archive-header-sub" id="archiveSubtitle">8 završenih · 3 obustavljenih</div>
     </div>
   </div>
   <div id="archiveGrid"></div>
@@ -1262,7 +1264,7 @@ body.gost-mod .btn-delete {
 <div class="overlay hidden" id="overlay">
   <div class="modal" id="modal">
     <div class="modal-header">
-      <h2 id="modalTitle">Uredi projekt</h2>
+      <h2 id="modalTitle">Uredi projekt<span style="display:block;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:400;color:#9fb6d4;margin-top:3px">3. Klinika za psihijatriju Vrapče, Odjel VI - Zavod za liječenje ovisnosti, Odjel IX - Zavod za oporavak i podršku u zajednici  Bolnička cesta 32/3</span></h2>
       <button class="btn-close" onclick="closeModal()">✕</button>
     </div>
     <div class="modal-body" oninput="modalDirty=true" onchange="modalDirty=true">
@@ -1298,7 +1300,7 @@ body.gost-mod .btn-delete {
             <option value="_custom">Upiši ručno...</option>
           </select>
           <input type="text" id="f-nositelj-custom" placeholder="Upiši nositelja..." style="display: none; margin-top: 6px;">
-          <input type="hidden" id="f-nositelj" value="Ustanove">
+          <input type="hidden" id="f-nositelj" value="GUSZBOI">
         </div>
         <div class="form-group full">
           <label>Ustanova / adresa</label>
@@ -1307,7 +1309,7 @@ body.gost-mod .btn-delete {
         <div class="form-group full">
           <label>Naziv ustanove <span style="font-weight:400;color:var(--text3);font-size:11px">(kratki naziv za sortiranje i filter — npr. DSO Ksaver, Dom zdravlja Centar...)</span></label>
           <input type="text" id="f-naziv-ustanove" placeholder="npr. DSO Ksaver" autocomplete="off" list="naziv-ustanove-opcije">
-          <datalist id="naziv-ustanove-opcije"><option value="(Prenoćište za beskućnike)"></option><option value="Centar za autizam"></option><option value="CENTAR ZA AUTIZAM"></option><option value="Centar za dugotrajnu skrb - Kajzerica"></option><option value="Centar za rehabilitaciju SILVER"></option><option value="Dječja bolnica " srebrnjak""=""></option><option value="DSO"></option><option value="DSO - dizala"></option><option value="DSO – Uređenje sanitarnih prostora"></option><option value="DSO Centar"></option><option value="DSO CENTAR"></option><option value="DSO Centar, Ksaver, Medveščak, Maksimir"></option><option value="DSO Dubrava"></option><option value="DSO KSAVER"></option><option value="DSO Maksimir"></option><option value="DSO Medveščak"></option><option value="DSO MEDVEŠČAK"></option><option value="DSO Park"></option><option value="DSO Peščenica"></option><option value="DSO PEŠČENICA"></option><option value="DSO Prečko"></option><option value="DSO Sesvetski Kraljevec"></option><option value="DSO Sv. Ana"></option><option value="DSO SV. ANA"></option><option value="DSO SV. JOSIP"></option><option value="DSO Trešnjevka"></option><option value="DSO TREŠNJEVKA"></option><option value="DSO Trnje"></option><option value="DSO TRNJE"></option><option value="DZ Zagreb - Centar"></option><option value="DZ Zagreb - Istok"></option><option value="DZ Zagreb - Zapad"></option><option value="Klinika za psihijatriju Sveti Ivan"></option><option value="Klinika za psihijatriju Vrapče"></option><option value="Kompleks Špansko"></option><option value="Nastavni zavod za hitnu medicinu"></option><option value="Nastavni zavod za javno  zdravstvo, Dr. Andrija Štampar"></option><option value="Poliklinika za reumatske bolesti, fizikalnu medicinu i rehabilitaciju Dr. Drago Čop"></option><option value="Psihijatrijska bolnica za djecu i mladež"></option><option value="Specijalna bolnica za plućne bolesti"></option><option value="Specijalna bolnica za zaštitu djece s neurorazvojnim i motoričkim smetnjama"></option><option value="Stomatološka poliklinika Zagreb"></option><option value="Ustanova za sveobuhvatnu skrb Tigrovi"></option><option value="Zdravstvene ustanove"></option></datalist>
+          <datalist id="naziv-ustanove-opcije"><option value="(Prenoćište za beskućnike)"></option><option value="Centar za autizam"></option><option value="CENTAR ZA AUTIZAM"></option><option value="Centar za dugotrajnu skrb - Kajzerica"></option><option value="Centar za rehabilitaciju SILVER"></option><option value="Dječja bolnica " srebrnjak""=""></option><option value="DSO"></option><option value="DSO - dizala"></option><option value="DSO – Uređenje sanitarnih prostora"></option><option value="DSO Centar"></option><option value="DSO CENTAR"></option><option value="DSO Centar, Ksaver, Medveščak, Maksimir"></option><option value="DSO Dubrava"></option><option value="DSO KSAVER"></option><option value="DSO Maksimir"></option><option value="DSO Medveščak"></option><option value="DSO MEDVEŠČAK"></option><option value="DSO Park"></option><option value="DSO Peščenica"></option><option value="DSO PEŠČENICA"></option><option value="DSO Prečko"></option><option value="DSO Sesvetski Kraljevec"></option><option value="DSO Sv. Ana"></option><option value="DSO SV. ANA"></option><option value="DSO SV. JOSIP"></option><option value="DSO Trešnjevka"></option><option value="DSO TREŠNJEVKA"></option><option value="DSO Trnje"></option><option value="DSO TRNJE"></option><option value="DZ Zagreb - Centar"></option><option value="DZ Zagreb - Istok"></option><option value="DZ Zagreb - Zapad"></option><option value="Klinika za psihijatriju Sveti Ivan"></option><option value="Klinika za psihijatriju Vrapče"></option><option value="Kompleks Špansko"></option><option value="Nastavni zavod za hitnu medicinu"></option><option value="Nastavni zavod za javno  zdravstvo, Dr. Andrija Štampar"></option><option value="Poliklinika za reumatske bolesti, fizikalnu medicinu i rehabilitaciju Dr. Drago Čop"></option><option value="Psihijatrijska bolnica za djecu i mladež"></option><option value="Specijalna bolnica za plućne bolesti"></option><option value="Specijalna bolnica za zaštitu djece s neurorazvojnim i motoričkim smetnjama"></option><option value="Stomatološka poliklinika Zagreb"></option><option value="SUVAG"></option><option value="Ustanova za sveobuhvatnu skrb Tigrovi"></option><option value="Zdravstvene ustanove"></option></datalist>
         </div>
         <div class="form-group full">
           <label>Povezane ustanove <span style="font-weight:400;color:var(--text3);font-size:11px">(svaka ustanova u novi red — prikazuje se kao plavi tag i može se filtrirati)</span></label>
@@ -1332,7 +1334,7 @@ DSO Park" style="width:100%;padding:8px;border:1px solid var(--border);border-ra
         <div class="form-group">
           <label>Voditelj projekta u GUSZBOI</label>
           <input type="text" id="f-voditelj-guszboi" list="dl-osobe-guszboi" placeholder="npr. KV" autocomplete="off">
-          <datalist id="dl-osobe-guszboi"></datalist>
+          <datalist id="dl-osobe-guszboi"><option value="ASP"></option><option value="DA"></option><option value="DČ"></option><option value="FK"></option><option value="HB"></option><option value="IK"></option><option value="KV"></option><option value="MP"></option><option value="MŠK"></option><option value="SČ"></option><option value="SŠ"></option><option value="VS"></option><option value="ZŠB"></option></datalist>
         </div>
         <div class="form-group">
           <label>Suradnici u GUSZBOI</label>
@@ -1352,22 +1354,12 @@ DSO Park" style="width:100%;padding:8px;border:1px solid var(--border);border-ra
           <div class="napomene-log" id="log-rok">
     <div class="napomena-entry" id="entry-rok-0">
       <div class="napomena-content">
-        <div class="napomena-ts">📅 18.05.2026. 15:19 — IVANA</div>
-        <div class="napomena-txt" id="entry-txt-rok-0">Kolovoz 2026</div>
+        <div class="napomena-ts">📅 27.08.2026. 15:24 — IVANA</div>
+        <div class="napomena-txt" id="entry-txt-rok-0">Prosinac 2026. ?</div>
       </div>
       <div class="napomena-actions">
         <button class="napomena-edit" onclick="editUnos('rok',0)" title="Uredi">✏️</button>
         <button class="napomena-del" onclick="obrisiUnos('rok',0)" title="Obriši">✕</button>
-      </div>
-    </div>
-    <div class="napomena-entry" id="entry-rok-1">
-      <div class="napomena-content">
-        <div class="napomena-ts">📅 07.04.2026. 09:00</div>
-        <div class="napomena-txt" id="entry-txt-rok-1">Srpanj 2026.</div>
-      </div>
-      <div class="napomena-actions">
-        <button class="napomena-edit" onclick="editUnos('rok',1)" title="Uredi">✏️</button>
-        <button class="napomena-del" onclick="obrisiUnos('rok',1)" title="Obriši">✕</button>
       </div>
     </div></div>
           <div class="status-rok-add">
@@ -1425,13 +1417,13 @@ DSO Park" style="width:100%;padding:8px;border:1px solid var(--border);border-ra
           <input type="text" id="f-statusJn-slobodni" placeholder="Upiši status JN..." style="display:none;width:100%;margin-top:6px;padding:8px;border:1px solid var(--border);border-radius:6px;font-size:13px">
         </div>
 
-        <div class="form-group full">
+        <div class="form-group full rok-istekao">
           <label>Status i rok – dnevnik</label>
           <div class="napomene-log" id="log-radovi">
     <div class="napomena-entry" id="entry-radovi-0">
       <div class="napomena-content">
-        <div class="napomena-ts">📅 11.05.2026. 15:22 — IVANA</div>
-        <div class="napomena-txt" id="entry-txt-radovi-0">Radovi u tijeku — ROK: 20.8.2026.</div>
+        <div class="napomena-ts">📅 03.12.2026. 15:35 — Ivana</div>
+        <div class="napomena-txt" id="entry-txt-radovi-0">Još uvijek nije objavljena odluka o odabiru izvođača radova.</div>
       </div>
       <div class="napomena-actions">
         <button class="napomena-edit" onclick="editUnos('radovi',0)" title="Uredi">✏️</button>
@@ -1440,12 +1432,82 @@ DSO Park" style="width:100%;padding:8px;border:1px solid var(--border);border-ra
     </div>
     <div class="napomena-entry" id="entry-radovi-1">
       <div class="napomena-content">
-        <div class="napomena-ts">📅 07.04.2026. 09:00</div>
-        <div class="napomena-txt" id="entry-txt-radovi-1">Ugovaranje u tijeku (Deltron)</div>
+        <div class="napomena-ts">📅 03.12.2026. 15:33 — Ivana</div>
+        <div class="napomena-txt" id="entry-txt-radovi-1">Javna nabava u tijeku</div>
       </div>
       <div class="napomena-actions">
         <button class="napomena-edit" onclick="editUnos('radovi',1)" title="Uredi">✏️</button>
         <button class="napomena-del" onclick="obrisiUnos('radovi',1)" title="Obriši">✕</button>
+      </div>
+    </div>
+    <div class="napomena-entry" id="entry-radovi-2">
+      <div class="napomena-content">
+        <div class="napomena-ts">📅 20.10.2026. 11:00 — Ivana</div>
+        <div class="napomena-txt" id="entry-txt-radovi-2">Javna nabava u tijeku — ROK: Studeni 2026.</div>
+      </div>
+      <div class="napomena-actions">
+        <button class="napomena-edit" onclick="editUnos('radovi',2)" title="Uredi">✏️</button>
+        <button class="napomena-del" onclick="obrisiUnos('radovi',2)" title="Obriši">✕</button>
+      </div>
+    </div>
+    <div class="napomena-entry" id="entry-radovi-3">
+      <div class="napomena-content">
+        <div class="napomena-ts">📅 27.08.2026. 15:25 — IVANA</div>
+        <div class="napomena-txt" id="entry-txt-radovi-3">JN u tijeku (dostava ponuda) Rok 15.9.2026. — ROK: Rujan 2026.</div>
+      </div>
+      <div class="napomena-actions">
+        <button class="napomena-edit" onclick="editUnos('radovi',3)" title="Uredi">✏️</button>
+        <button class="napomena-del" onclick="obrisiUnos('radovi',3)" title="Obriši">✕</button>
+      </div>
+    </div>
+    <div class="napomena-entry" id="entry-radovi-4">
+      <div class="napomena-content">
+        <div class="napomena-ts">📅 02.07.2026. 16:11 — Ivana</div>
+        <div class="napomena-txt" id="entry-txt-radovi-4">Čeka se objava JN — ROK: Srpanj 2026</div>
+      </div>
+      <div class="napomena-actions">
+        <button class="napomena-edit" onclick="editUnos('radovi',4)" title="Uredi">✏️</button>
+        <button class="napomena-del" onclick="obrisiUnos('radovi',4)" title="Obriši">✕</button>
+      </div>
+    </div>
+    <div class="napomena-entry" id="entry-radovi-5">
+      <div class="napomena-content">
+        <div class="napomena-ts">📅 11.06.2026. 13:12 — IVANA</div>
+        <div class="napomena-txt" id="entry-txt-radovi-5">Spreman DON za JN za izvođenje radova i stručni nadzor, čeka se suglasnost Grada Zagreba. — ROK: Lipanj 2026</div>
+      </div>
+      <div class="napomena-actions">
+        <button class="napomena-edit" onclick="editUnos('radovi',5)" title="Uredi">✏️</button>
+        <button class="napomena-del" onclick="obrisiUnos('radovi',5)" title="Obriši">✕</button>
+      </div>
+    </div>
+    <div class="napomena-entry" id="entry-radovi-6">
+      <div class="napomena-content">
+        <div class="napomena-ts">📅 18.05.2026. 15:55 — IVANA</div>
+        <div class="napomena-txt" id="entry-txt-radovi-6">u tijeku je priprema DON-a za JN za izvođenje radova — ROK: Lipanj 2026</div>
+      </div>
+      <div class="napomena-actions">
+        <button class="napomena-edit" onclick="editUnos('radovi',6)" title="Uredi">✏️</button>
+        <button class="napomena-del" onclick="obrisiUnos('radovi',6)" title="Obriši">✕</button>
+      </div>
+    </div>
+    <div class="napomena-entry" id="entry-radovi-7">
+      <div class="napomena-content">
+        <div class="napomena-ts">📅 07.04.2026. 13:55 — IVANA</div>
+        <div class="napomena-txt" id="entry-txt-radovi-7">u tijeku je priprema DON-a za JN — ROK: Travanj 2026.</div>
+      </div>
+      <div class="napomena-actions">
+        <button class="napomena-edit" onclick="editUnos('radovi',7)" title="Uredi">✏️</button>
+        <button class="napomena-del" onclick="obrisiUnos('radovi',7)" title="Obriši">✕</button>
+      </div>
+    </div>
+    <div class="napomena-entry" id="entry-radovi-8">
+      <div class="napomena-content">
+        <div class="napomena-ts">📅 20.03.2026. 16:07 — IVANA</div>
+        <div class="napomena-txt" id="entry-txt-radovi-8">u tijeku je priprema DON-a za JN — ROK: Ožujak 2026.</div>
+      </div>
+      <div class="napomena-actions">
+        <button class="napomena-edit" onclick="editUnos('radovi',8)" title="Uredi">✏️</button>
+        <button class="napomena-del" onclick="obrisiUnos('radovi',8)" title="Obriši">✕</button>
       </div>
     </div></div>
           <div class="status-rok-add">
@@ -1461,13 +1523,53 @@ DSO Park" style="width:100%;padding:8px;border:1px solid var(--border);border-ra
             </select>
             <input type="text" id="f-status-custom" placeholder="Upiši vlastiti opis..." style="display: none;">
             <input type="text" id="f-status-rok" placeholder="Rok (opis, npr. Prosinac 2027.)">
-            <input type="date" id="f-status-rok-datum" title="Odaberi datum za praćenje roka" class="">
+            <input type="date" id="f-status-rok-datum" title="Odaberi datum za praćenje roka" class="rok-datum-kritican">
             <button type="button" class="btn-add-napomena" onclick="dodajStatusRok()">＋ Dodaj<br>unos</button>
           </div>
         </div>
         <div class="form-group full">
           <label>Status i rok: Javna nabava</label>
-          <div class="napomene-log" id="log-jnRadovi"><div class="napomene-empty">Još nema unosa.</div></div>
+          <div class="napomene-log" id="log-jnRadovi">
+    <div class="napomena-entry" id="entry-jnRadovi-0">
+      <div class="napomena-content">
+        <div class="napomena-ts">📅 03.12.2026. 15:35 — Ivana</div>
+        <div class="napomena-txt" id="entry-txt-jnRadovi-0">Još uvijek nije objavljena odluka o odabiru izvođača radova.</div>
+      </div>
+      <div class="napomena-actions">
+        <button class="napomena-edit" onclick="editUnos('jnRadovi',0)" title="Uredi">✏️</button>
+        <button class="napomena-del" onclick="obrisiUnos('jnRadovi',0)" title="Obriši">✕</button>
+      </div>
+    </div>
+    <div class="napomena-entry" id="entry-jnRadovi-1">
+      <div class="napomena-content">
+        <div class="napomena-ts">📅 20.10.2026. 11:01 — Ivana</div>
+        <div class="napomena-txt" id="entry-txt-jnRadovi-1">2.10.2026. Potpisan Zaprisnik o pregledu i ocjeni ponuda</div>
+      </div>
+      <div class="napomena-actions">
+        <button class="napomena-edit" onclick="editUnos('jnRadovi',1)" title="Uredi">✏️</button>
+        <button class="napomena-del" onclick="obrisiUnos('jnRadovi',1)" title="Obriši">✕</button>
+      </div>
+    </div>
+    <div class="napomena-entry" id="entry-jnRadovi-2">
+      <div class="napomena-content">
+        <div class="napomena-ts">📅 27.08.2026. 15:28 — IVANA</div>
+        <div class="napomena-txt" id="entry-txt-jnRadovi-2">Objavljen / Otvoren za dostavu ponuda</div>
+      </div>
+      <div class="napomena-actions">
+        <button class="napomena-edit" onclick="editUnos('jnRadovi',2)" title="Uredi">✏️</button>
+        <button class="napomena-del" onclick="obrisiUnos('jnRadovi',2)" title="Obriši">✕</button>
+      </div>
+    </div>
+    <div class="napomena-entry" id="entry-jnRadovi-3">
+      <div class="napomena-content">
+        <div class="napomena-ts">📅 02.07.2026. 16:12 — Ivana</div>
+        <div class="napomena-txt" id="entry-txt-jnRadovi-3">Čeka se objava JN</div>
+      </div>
+      <div class="napomena-actions">
+        <button class="napomena-edit" onclick="editUnos('jnRadovi',3)" title="Uredi">✏️</button>
+        <button class="napomena-del" onclick="obrisiUnos('jnRadovi',3)" title="Obriši">✕</button>
+      </div>
+    </div></div>
           <div class="status-rok-add">
             <select id="f-jn-proces" onchange="toggleJnProcesInput()" style="flex:1;padding:7px 8px;font-size:12px;border:1.5px solid var(--border);border-radius:8px;background:white;color:var(--text)">
               <option value="">– odaberi proces JN –</option>
@@ -1499,8 +1601,8 @@ DSO Park" style="width:100%;padding:8px;border:1px solid var(--border);border-ra
           <div class="napomene-log" id="log-sljedeca">
     <div class="napomena-entry" id="entry-sljedeca-0">
       <div class="napomena-content">
-        <div class="napomena-ts">📅 10.06.2026. 15:18 — IVANA</div>
-        <div class="napomena-txt" id="entry-txt-sljedeca-0">Izvođač uveden u posao - radovi u tijeku — ROK: Kolovoz 2026.</div>
+        <div class="napomena-ts">📅 20.10.2026. 11:02 — Ivana</div>
+        <div class="napomena-txt" id="entry-txt-sljedeca-0">Ugovoranje izvođača i uvođenje u posao</div>
       </div>
       <div class="napomena-actions">
         <button class="napomena-edit" onclick="editUnos('sljedeca',0)" title="Uredi">✏️</button>
@@ -1509,12 +1611,52 @@ DSO Park" style="width:100%;padding:8px;border:1px solid var(--border);border-ra
     </div>
     <div class="napomena-entry" id="entry-sljedeca-1">
       <div class="napomena-content">
-        <div class="napomena-ts">📅 07.04.2026. 09:00</div>
-        <div class="napomena-txt" id="entry-txt-sljedeca-1">Uvođenje izvođača u posao – ROK: travanj 2026.</div>
+        <div class="napomena-ts">📅 27.08.2026. 15:28 — IVANA</div>
+        <div class="napomena-txt" id="entry-txt-sljedeca-1">Objava JN; Ugovaranje izvođača; Uvođenje izvođača u posao</div>
       </div>
       <div class="napomena-actions">
         <button class="napomena-edit" onclick="editUnos('sljedeca',1)" title="Uredi">✏️</button>
         <button class="napomena-del" onclick="obrisiUnos('sljedeca',1)" title="Obriši">✕</button>
+      </div>
+    </div>
+    <div class="napomena-entry" id="entry-sljedeca-2">
+      <div class="napomena-content">
+        <div class="napomena-ts">📅 02.07.2026. 16:13 — Ivana</div>
+        <div class="napomena-txt" id="entry-txt-sljedeca-2">Objava JN — ROK: Srpanj 2026.</div>
+      </div>
+      <div class="napomena-actions">
+        <button class="napomena-edit" onclick="editUnos('sljedeca',2)" title="Uredi">✏️</button>
+        <button class="napomena-del" onclick="obrisiUnos('sljedeca',2)" title="Obriši">✕</button>
+      </div>
+    </div>
+    <div class="napomena-entry" id="entry-sljedeca-3">
+      <div class="napomena-content">
+        <div class="napomena-ts">📅 18.05.2026. 15:57 — IVANA</div>
+        <div class="napomena-txt" id="entry-txt-sljedeca-3">Objava JN — ROK: Lipanj</div>
+      </div>
+      <div class="napomena-actions">
+        <button class="napomena-edit" onclick="editUnos('sljedeca',3)" title="Uredi">✏️</button>
+        <button class="napomena-del" onclick="obrisiUnos('sljedeca',3)" title="Obriši">✕</button>
+      </div>
+    </div>
+    <div class="napomena-entry" id="entry-sljedeca-4">
+      <div class="napomena-content">
+        <div class="napomena-ts">📅 07.04.2026. 14:03 — IVANA</div>
+        <div class="napomena-txt" id="entry-txt-sljedeca-4">Objava JN — ROK: Travanja 2026.</div>
+      </div>
+      <div class="napomena-actions">
+        <button class="napomena-edit" onclick="editUnos('sljedeca',4)" title="Uredi">✏️</button>
+        <button class="napomena-del" onclick="obrisiUnos('sljedeca',4)" title="Obriši">✕</button>
+      </div>
+    </div>
+    <div class="napomena-entry" id="entry-sljedeca-5">
+      <div class="napomena-content">
+        <div class="napomena-ts">📅 20.03.2026. 14:52 — IVANA</div>
+        <div class="napomena-txt" id="entry-txt-sljedeca-5">Uvrštavanje obnove krova u Plan nabave Bolnice te traženje suglasnosti Grada Zagreba;</div>
+      </div>
+      <div class="napomena-actions">
+        <button class="napomena-edit" onclick="editUnos('sljedeca',5)" title="Uredi">✏️</button>
+        <button class="napomena-del" onclick="obrisiUnos('sljedeca',5)" title="Obriši">✕</button>
       </div>
     </div></div>
           <div class="status-rok-add">
@@ -1529,8 +1671,11 @@ DSO Park" style="width:100%;padding:8px;border:1px solid var(--border);border-ra
           <div class="napomene-log" id="napomene-log">
     <div class="napomena-entry" id="entry-napomene-0">
       <div class="napomena-content">
-        <div class="napomena-ts">📅 22.07.2026. 09:43 — Ivana</div>
-        <div class="napomena-txt" id="entry-txt-napomene-0">TEST</div>
+        <div class="napomena-ts">📅 11.06.2026. 13:13 — IVANA</div>
+        <div class="napomena-txt" id="entry-txt-napomene-0">Otvoreni postupak javne nabave sanacije krovova procijenjene vrijednosti 394.000,00 € bez PDV-a (492.500,00 € s PDV-om) podijeljen na dvije grupe:
+Grupa A - sanacija krova Odjela VI: 269.000,00 € bez PDV-a (336.250,00 € s PDV-om);
+Grupa B - sanacija krova Odjela IX: 125.000,00 € bez PDV-a (156.250,00 € s PDV-om).
+Stručni nadzor nad sanacijom krovova - jednostavna nabava procijenjene vrijednosti 14.000,00 € bez PDV-a (17.500,00 € s PDV-om).</div>
       </div>
       <div class="napomena-actions">
         <button class="napomena-edit" onclick="editUnos('napomene',0)" title="Uredi">✏️</button>
@@ -1539,8 +1684,8 @@ DSO Park" style="width:100%;padding:8px;border:1px solid var(--border);border-ra
     </div>
     <div class="napomena-entry" id="entry-napomene-1">
       <div class="napomena-content">
-        <div class="napomena-ts">📅 11.05.2026. 15:26 — IVANA</div>
-        <div class="napomena-txt" id="entry-txt-napomene-1">16.3.2026. pristigla ponuda HEP-a o priključenju (dokup)=28.203,75 € (s PDV)</div>
+        <div class="napomena-ts">📅 07.04.2026. 13:59 — IVANA</div>
+        <div class="napomena-txt" id="entry-txt-napomene-1">Procjena troškova : Odjel IV: 260.918,50 € (bez PDV), 326.148,13 (uključen PDV)</div>
       </div>
       <div class="napomena-actions">
         <button class="napomena-edit" onclick="editUnos('napomene',1)" title="Uredi">✏️</button>
@@ -1549,9 +1694,10 @@ DSO Park" style="width:100%;padding:8px;border:1px solid var(--border);border-ra
     </div>
     <div class="napomena-entry" id="entry-napomene-2">
       <div class="napomena-content">
-        <div class="napomena-ts">📅 07.04.2026. 09:00</div>
-        <div class="napomena-txt" id="entry-txt-napomene-2">Projektant dostavio novu procjenu dokupa 100 kW.
-Zahtjev za EES predan u HEP 19.02.2026. – čekamo ponudu HEP-a.</div>
+        <div class="napomena-ts">📅 20.03.2026. 15:01 — IVANA</div>
+        <div class="napomena-txt" id="entry-txt-napomene-2">U kompleksu Vrapče cure 2 krova:
+Odjel VI - Zavod za liječenje ovisnosti, Bolnička cesta 32/15; - 326.148,13 €
+Odjel IX - Zavod za oporavak i podršku u zajednici, Bolnička cesta 32/3. - 150.795,00 €</div>
       </div>
       <div class="napomena-actions">
         <button class="napomena-edit" onclick="editUnos('napomene',2)" title="Uredi">✏️</button>
@@ -1568,8 +1714,8 @@ Zahtjev za EES predan u HEP 19.02.2026. – čekamo ponudu HEP-a.</div>
           <div class="napomene-log" id="log-zadnja">
     <div class="napomena-entry" id="entry-zadnja-0">
       <div class="napomena-content">
-        <div class="napomena-ts">📅 11.05.2026. 15:27 — IVANA</div>
-        <div class="napomena-txt" id="entry-txt-zadnja-0">20.4.2026. izvođač uveden u posao</div>
+        <div class="napomena-ts">📅 03.12.2026. 15:38 — Ivana</div>
+        <div class="napomena-txt" id="entry-txt-zadnja-0">3.12.2026. Još uvijek nije objavljena odluka o odabiru izvođača radova - objava Odluke o odabiru Grupa A i B, EOJN.</div>
       </div>
       <div class="napomena-actions">
         <button class="napomena-edit" onclick="editUnos('zadnja',0)" title="Uredi">✏️</button>
@@ -1578,12 +1724,73 @@ Zahtjev za EES predan u HEP 19.02.2026. – čekamo ponudu HEP-a.</div>
     </div>
     <div class="napomena-entry" id="entry-zadnja-1">
       <div class="napomena-content">
-        <div class="napomena-ts">📅 07.04.2026. 09:00</div>
-        <div class="napomena-txt" id="entry-txt-zadnja-1">20.02. JN za radove objavljena</div>
+        <div class="napomena-ts">📅 03.12.2026. 15:37 — Ivana</div>
+        <div class="napomena-txt" id="entry-txt-zadnja-1">17.11.2026. potpisan ugovor o stručnom nadzoru, KRIGRAD d.o.o., 6.380,00 EUR bez PDV-a (7.975,00 EUR s PDV-om).</div>
       </div>
       <div class="napomena-actions">
         <button class="napomena-edit" onclick="editUnos('zadnja',1)" title="Uredi">✏️</button>
         <button class="napomena-del" onclick="obrisiUnos('zadnja',1)" title="Obriši">✕</button>
+      </div>
+    </div>
+    <div class="napomena-entry" id="entry-zadnja-2">
+      <div class="napomena-content">
+        <div class="napomena-ts">📅 20.10.2026. 11:03 — Ivana</div>
+        <div class="napomena-txt" id="entry-txt-zadnja-2">2.10.2026. Potpisan Zaprisnik o pregledu i ocjeni ponuda</div>
+      </div>
+      <div class="napomena-actions">
+        <button class="napomena-edit" onclick="editUnos('zadnja',2)" title="Uredi">✏️</button>
+        <button class="napomena-del" onclick="obrisiUnos('zadnja',2)" title="Obriši">✕</button>
+      </div>
+    </div>
+    <div class="napomena-entry" id="entry-zadnja-3">
+      <div class="napomena-content">
+        <div class="napomena-ts">📅 27.08.2026. 15:31 — IVANA</div>
+        <div class="napomena-txt" id="entry-txt-zadnja-3">dostava ponuda do 15.09.2026.</div>
+      </div>
+      <div class="napomena-actions">
+        <button class="napomena-edit" onclick="editUnos('zadnja',3)" title="Uredi">✏️</button>
+        <button class="napomena-del" onclick="obrisiUnos('zadnja',3)" title="Obriši">✕</button>
+      </div>
+    </div>
+    <div class="napomena-entry" id="entry-zadnja-4">
+      <div class="napomena-content">
+        <div class="napomena-ts">📅 27.08.2026. 15:31 — IVANA</div>
+        <div class="napomena-txt" id="entry-txt-zadnja-4">20.08.2026. - objava JN</div>
+      </div>
+      <div class="napomena-actions">
+        <button class="napomena-edit" onclick="editUnos('zadnja',4)" title="Uredi">✏️</button>
+        <button class="napomena-del" onclick="obrisiUnos('zadnja',4)" title="Obriši">✕</button>
+      </div>
+    </div>
+    <div class="napomena-entry" id="entry-zadnja-5">
+      <div class="napomena-content">
+        <div class="napomena-ts">📅 11.06.2026. 13:14 — IVANA</div>
+        <div class="napomena-txt" id="entry-txt-zadnja-5">Obnova krovova  i stručni nadzor uvršteni 15.5. u Plan nabave Bolnice (394.000,00 € bez PDV-a; 9.000,00 € bez PDV-a), čeka se suglasnost Grada Zagreba.
+.</div>
+      </div>
+      <div class="napomena-actions">
+        <button class="napomena-edit" onclick="editUnos('zadnja',5)" title="Uredi">✏️</button>
+        <button class="napomena-del" onclick="obrisiUnos('zadnja',5)" title="Obriši">✕</button>
+      </div>
+    </div>
+    <div class="napomena-entry" id="entry-zadnja-6">
+      <div class="napomena-content">
+        <div class="napomena-ts">📅 07.04.2026. 14:02 — IVANA</div>
+        <div class="napomena-txt" id="entry-txt-zadnja-6">Obnova krova uvrštena u Plan nabave Bolnice (121.000,00€ bez PDV-a) 20. ožujka 2026. pristigla suglasnost Grada Zagreb</div>
+      </div>
+      <div class="napomena-actions">
+        <button class="napomena-edit" onclick="editUnos('zadnja',6)" title="Uredi">✏️</button>
+        <button class="napomena-del" onclick="obrisiUnos('zadnja',6)" title="Obriši">✕</button>
+      </div>
+    </div>
+    <div class="napomena-entry" id="entry-zadnja-7">
+      <div class="napomena-content">
+        <div class="napomena-ts">📅 20.03.2026. 15:04 — IVANA</div>
+        <div class="napomena-txt" id="entry-txt-zadnja-7">PD je gotova</div>
+      </div>
+      <div class="napomena-actions">
+        <button class="napomena-edit" onclick="editUnos('zadnja',7)" title="Uredi">✏️</button>
+        <button class="napomena-del" onclick="obrisiUnos('zadnja',7)" title="Obriši">✕</button>
       </div>
     </div></div>
           <div class="napomene-add">
@@ -1613,7 +1820,7 @@ Zahtjev za EES predan u HEP 19.02.2026. – čekamo ponudu HEP-a.</div>
         </div>
         <div class="form-group">
           <label>Razlika (procijenjena − ugovorena)</label>
-          <input type="text" id="f-razlika" placeholder="izračunava se automatski" readonly="" style="background:#f3f4f6; font-weight:600;">
+          <input type="text" id="f-razlika" placeholder="izračunava se automatski" readonly="" style="background: rgb(243, 244, 246); font-weight: 600; color: rgb(17, 17, 17);">
         </div>
         <div class="form-group">
           <label>Sufinancirano od Fonda</label>
@@ -1624,7 +1831,7 @@ Zahtjev za EES predan u HEP 19.02.2026. – čekamo ponudu HEP-a.</div>
           <div id="proracun-tablica">
     <div class="proracun-row">
       <input class="proracun-godina" type="text" value="2026" placeholder="2026." oninput="proracunGodine[0].godina=this.value">
-      <input class="proracun-iznos" type="text" value="723.500,00 €" placeholder="npr. 500.000,00 €" oninput="proracunGodine[0].iznos=this.value">
+      <input class="proracun-iznos" type="text" value="251.000,00" placeholder="npr. 500.000,00 €" oninput="proracunGodine[0].iznos=this.value">
       <button class="proracun-del" onclick="obrisiProracunGodinu(0)" title="Obriši">✕</button>
     </div></div>
           <button type="button" class="btn-add-proracun" onclick="dodajProracunGodinu()">＋ Dodaj godinu</button>
@@ -1640,11 +1847,11 @@ Zahtjev za EES predan u HEP 19.02.2026. – čekamo ponudu HEP-a.</div>
   <div style="display: block; padding: 16px;">
     <div style="margin-bottom:12px">
       <label style="font-size:11px;font-weight:600;color:#6b7a96;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:6px">Poveži s projektom iz Dinamike</label>
-      <select id="din-acc-sel" style="width:100%;padding:8px 10px;font-size:13px;border:1.5px solid var(--border);border-radius:8px;margin-bottom:8px"><option value="">— odaberi projekt —</option><option disabled="">⚠ Otvori DSO_Dinamika_Projekata.html u drugom tabu</option></select>
+      <select id="din-acc-sel" style="width:100%;padding:8px 10px;font-size:13px;border:1.5px solid var(--border);border-radius:8px;margin-bottom:8px"><option value="">— odaberi projekt —</option><optgroup label="SOCIJALA › SOS › 2026."><option value="SOCIJALA::SOS::s1">SV. JOSIP (2026.)</option><option value="SOCIJALA::SOS::s2">CENTAR (2026.)</option><option value="SOCIJALA::SOS::s3">KSAVER (2026.)</option></optgroup><optgroup label="SOCIJALA › KLIME › 2027."><option value="SOCIJALA::KLIME::g27-klime-dubrava">DUBRAVA (2027.)</option><option value="SOCIJALA::KLIME::g27-klime-medvescak">MEDVEŠČAK (2027.)</option><option value="SOCIJALA::KLIME::g27-klime-ksaver">KSAVER (2027.)</option></optgroup><optgroup label="SOCIJALA › KLIME › 2026."><option value="SOCIJALA::KLIME::kl1">TREŠNJEVKA (2026.)</option><option value="SOCIJALA::KLIME::kl2">SV.ANA (2026.)</option><option value="SOCIJALA::KLIME::kl3">MEDVEŠČAK (2026.)</option></optgroup><optgroup label="SOCIJALA › DIZALA › 2027."><option value="SOCIJALA::DIZALA::g27-dizala-ksaver">KSAVER (2027.)</option><option value="SOCIJALA::DIZALA::g27-dizala-medvescak">MEDVEŠČAK (2027.)</option><option value="SOCIJALA::DIZALA::g27-dizala-pescenica">PEŠČENICA (2027.)</option><option value="SOCIJALA::DIZALA::g27-dizala-sv-josip">SV. JOSIP (2027.)</option><option value="SOCIJALA::DIZALA::g27-dizala-trnje">TRNJE (2027.)</option><option value="SOCIJALA::DIZALA::g27-dizala-maksimir">MAKSIMIR (2027.)</option></optgroup><optgroup label="SOCIJALA › ALZHEIMER › 2026."><option value="SOCIJALA::ALZHEIMER::a1">PEŠČENICA — DB (2026.)</option><option value="SOCIJALA::ALZHEIMER::a2">KSAVER — Alzheimer odjel (2026.)</option></optgroup><optgroup label="SOCIJALA › VERTIKALE › 2027."><option value="SOCIJALA::VERTIKALE::g27-vertikale-centar">CENTAR (2027.)</option><option value="SOCIJALA::VERTIKALE::g27-vertikale-medvescak">MEDVEŠČAK (2027.)</option><option value="SOCIJALA::VERTIKALE::g27-vertikale-ksaver">KSAVER (2027.)</option><option value="SOCIJALA::VERTIKALE::g27-vertikale-tresnjevka">TREŠNJEVKA (2027.)</option><option value="SOCIJALA::VERTIKALE::g27-vertikale-sv-josip">SV. JOSIP (2027.)</option><option value="SOCIJALA::VERTIKALE::g27-vertikale-pescenica">PEŠČENICA (2027.)</option><option value="SOCIJALA::VERTIKALE::g27-vertikale-park">PARK (2027.)</option><option value="SOCIJALA::VERTIKALE::g27-vertikale-trnje">TRNJE (2027.)</option><option value="SOCIJALA::VERTIKALE::g27-vertikale-sv-ana">SV.ANA (2027.)</option><option value="SOCIJALA::VERTIKALE::g27-vertikale-dubrava">DUBRAVA (2027.)</option></optgroup><optgroup label="SOCIJALA › VERTIKALE › 2026."><option value="SOCIJALA::VERTIKALE::v1">CENTAR (2026.)</option><option value="SOCIJALA::VERTIKALE::v2">MEDVEŠČAK (2026.)</option><option value="SOCIJALA::VERTIKALE::v3">KSAVER (2026.)</option><option value="SOCIJALA::VERTIKALE::v4">TREŠNJEVKA (2026.)</option><option value="SOCIJALA::VERTIKALE::v5">SV. JOSIP (2026.)</option><option value="SOCIJALA::VERTIKALE::v6">PEŠČENICA (2026.)</option><option value="SOCIJALA::VERTIKALE::v7">PARK (2026.)</option><option value="SOCIJALA::VERTIKALE::v8">MAKSIMIR (2026.)</option><option value="SOCIJALA::VERTIKALE::v9">TRNJE (2026.)</option><option value="SOCIJALA::VERTIKALE::v10">SV.ANA (2026.)</option><option value="SOCIJALA::VERTIKALE::v11">DUBRAVA (2026.)</option></optgroup><optgroup label="SOCIJALA › KOTLOVNICE › 2026."><option value="SOCIJALA::KOTLOVNICE::k1">TRNJE (2026.)</option><option value="SOCIJALA::KOTLOVNICE::k2">MEDVEŠČAK (2026.)</option><option value="SOCIJALA::KOTLOVNICE::k3">SV. JOSIP (2026.)</option></optgroup><optgroup label="SOCIJALA › VIDEONADZOR › 2027."><option value="SOCIJALA::VIDEONADZOR::g27-videonadzor-dubrava">DUBRAVA (2027.)</option><option value="SOCIJALA::VIDEONADZOR::g27-videonadzor-pescenica">PEŠČENICA (2027.)</option><option value="SOCIJALA::VIDEONADZOR::g27-videonadzor-park-lascina">PARK - LAŠČINA (2027.)</option><option value="SOCIJALA::VIDEONADZOR::g27-videonadzor-sv-josip-db">SV. JOSIP - DB (2027.)</option></optgroup><optgroup label="SOCIJALA › OSTALO › 2027."><option value="SOCIJALA::OSTALO::g27-ostalo-tresnjevka-prosirenje-kapaciteta">TREŠNJEVKA — PROŠIRENJE KAPACITETA (2027.)</option><option value="SOCIJALA::OSTALO::g27-ostalo-medvescak-uvoenje-sprinklera">MEDVEŠČAK — UVOĐENJE SPRINKLERA (2027.)</option><option value="SOCIJALA::OSTALO::g27-ostalo-ksaver-ureenje-1-kat-c">KSAVER — UREĐENJE 1. KAT C (2027.)</option><option value="SOCIJALA::OSTALO::g27-ostalo-pescenica-sanacija-krova-kuhinja">PEŠČENICA — SANACIJA KROVA - KUHINJA (2027.)</option><option value="SOCIJALA::OSTALO::g27-ostalo-medvescak-projektiranje-kuhinje">MEDVEŠČAK — PROJEKTIRANJE KUHINJE (2027.)</option><option value="SOCIJALA::OSTALO::g27-ostalo-centar-projektiranje-kuhinje">CENTAR — PROJEKTIRANJE KUHINJE (2027.)</option><option value="SOCIJALA::OSTALO::g27-ostalo-sv-josip-novelacija-p-d-alzheimer">SV. JOSIP — NOVELACIJA P.D. - ALZHEIMER (2027.)</option></optgroup><optgroup label="SOCIJALA › OSTALO › 2026."><option value="SOCIJALA::OSTALO::p17962999140846vi3">DSO KSAVER (2026.)</option></optgroup><optgroup label="ZDRAVSTVO › LJEKARNE › 2027."><option value="ZDRAVSTVO::LJEKARNE::p1795685641571fesd">DZZC - LJEKARNA VUKOVARSKA (2027.)</option></optgroup><optgroup label="ZDRAVSTVO › OBNOVA PODOVA › 2027."><option value="ZDRAVSTVO::OBNOVA PODOVA::p1795688695911kwv5">DZZZ - NOVA CESTA 85A (2027.)</option><option value="ZDRAVSTVO::OBNOVA PODOVA::p1795688813103z4xj">DZZZ - II. ZAGORSKA ULICA 20 (2027.)</option></optgroup><optgroup label="ZDRAVSTVO › SANACIJA KROVIŠTA › 2027."><option value="ZDRAVSTVO::SANACIJA KROVIŠTA::p1793355373240eys4">DZZI - KOZARI BOK (2027.)</option></optgroup><optgroup label="ZDRAVSTVO › UREĐENJE PROSTORA › 2027."><option value="ZDRAVSTVO::UREĐENJE PROSTORA::p1793355784889gkxj">DZZI - KOZARI BOK (dentalna, pedijatrija, čajna kuhinja) (2027.)</option><option value="ZDRAVSTVO::UREĐENJE PROSTORA::p17933558770163abr">DZZI - MARKUŠEVAC (uređenje ordinacije opće medicine) (2027.)</option><option value="ZDRAVSTVO::UREĐENJE PROSTORA::p1793356103067qfij">DZZI - ŠVARCOVA (uređenje prostora za administraciju) (2027.)</option><option value="ZDRAVSTVO::UREĐENJE PROSTORA::p1793356399597hafj">DZZI - BOROVJE (uređenje prostora za administraciju) (2027.)</option><option value="ZDRAVSTVO::UREĐENJE PROSTORA::p1793356494158mymo">DZZI - SESVETSKI KRALJEVEC (uređenje prostora opće medicine) (2027.)</option></optgroup><optgroup label="ZDRAVSTVO › BOKSEVI ZA KONTEJNERE › 2027."><option value="ZDRAVSTVO::BOKSEVI ZA KONTEJNERE::p1795688928197cv45">DZZZ - ALBAHARIJEVA 4 (2027.)</option><option value="ZDRAVSTVO::BOKSEVI ZA KONTEJNERE::p1795689320779g5lt">DZZZ - UL. MATIJE VLAČIĆA ILIRIKA 2 (2027.)</option><option value="ZDRAVSTVO::BOKSEVI ZA KONTEJNERE::p1795695096146gxdi">DZZZ - II. ZAGORSKA ULICA 20 (2027.)</option><option value="ZDRAVSTVO::BOKSEVI ZA KONTEJNERE::p1795695166009rmxi">DZZZ - UL. PETRA ZRINSKOG 9 (2027.)</option><option value="ZDRAVSTVO::BOKSEVI ZA KONTEJNERE::p1795695251113r4j7">DZZZ - UL. DRAGUTINA GOLJAK 34A (2027.)</option></optgroup><optgroup label="ZDRAVSTVO › SANITARNI ČVOROVI (PROJEKTIRANJE I RADOVI) › 2027."><option value="ZDRAVSTVO::SANITARNI ČVOROVI (PROJEKTIRANJE I RADOVI)::p17956882549205ae5">DZZZ - ALBAHARIJEVA 4 (2027.)</option><option value="ZDRAVSTVO::SANITARNI ČVOROVI (PROJEKTIRANJE I RADOVI)::p1795688311393fb5f">DZZZ - NOVA CESTA 85A (2027.)</option><option value="ZDRAVSTVO::SANITARNI ČVOROVI (PROJEKTIRANJE I RADOVI)::p1795688361442e7qm">DZZZ - II. ZAGORSKA ULICA 20 (2027.)</option></optgroup></select>
       <button type="button" onclick="saveDinAccLink()" style="padding:7px 18px;background:#1a4a8a;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer">💾 Spremi vezu</button>
       <button type="button" onclick="refreshDinAcc()" style="padding:7px 14px;background:#f0f4fa;color:#1a4a8a;border:1px solid #1a4a8a;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;margin-left:6px">↻ Osvježi</button>
     </div>
-    <div id="din-acc-preview" style="font-size:13px;color:#6b7a96"><div style="background:#fef3cd;padding:10px;border-radius:8px;font-size:13px"><b>Veza je postavljena!</b><br>Otvori DSO_Dinamika_Projekata.html u istom pregledniku pa klikni Osvježi.</div></div>
+    <div id="din-acc-preview" style="font-size:13px;color:#6b7a96"><p style="color:#6b7a96;font-size:13px">Odaberi projekt i klikni Spremi.</p></div>
   </div>
 </div>
 <div style="margin-top:14px;border:1px solid var(--border);border-radius:10px;overflow:hidden">
@@ -2884,6 +3091,8 @@ function poredajProjekte(arr) {
 // Zatvoren projekt = zavrsen (arhiviran ili status Zavrseno) ili odustalo se
 function jeZatvoren(p) { return !!p.archived || p.status === 'zavrsen' || p.status === 'odustajanje'; }
 function jeOdustao(p)  { return p.status === 'odustajanje'; }
+// Probijen rok: samo projekti koji nisu završeni ni obustavljeni
+function jeProbioRok(p) { return !jeZatvoren(p) && rokStatus(p) === 'kritican'; }
 // Redni brojevi unutar sektora - isti u aplikaciji i u Excelu, bez rupa:
 // kapitalni K1, K2, K3...  GUSZBOI 1, 2, 3...  Zavrseni i odustali ne dobivaju broj.
 // Ne ovisi o filterima ni pretrazi. Spremljeni p.rbr se NE mijenja - sluzi samo za redoslijed.
@@ -3200,7 +3409,12 @@ function render() {
     // Bez filtera - sakrij archived
     if (!fStat && p.archived) return false;
     // S filterom zavrsen - prikaži i archived i status=zavrsen
-    if (fStat === 'rok_istekao') { if (rokStatus(p) !== 'kritican') return false; return true; }
+    if (fStat === 'rok_istekao' || fStat === 'rok_istekao_kap' || fStat === 'rok_istekao_gu') {
+      if (!jeProbioRok(p)) return false;
+      if (fStat === 'rok_istekao_kap' && !p.kapitalni) return false;
+      if (fStat === 'rok_istekao_gu'  &&  p.kapitalni) return false;
+      return true;
+    }
     if (fStat === 'zavrsen' && (jeOdustao(p) || (!p.archived && p.status !== 'zavrsen'))) return false;
     // Odustajanje - prikaži i arhivirane odustale
     if (fStat === 'odustajanje') { if (!jeOdustao(p)) return false; }
@@ -3323,7 +3537,9 @@ function render() {
   document.title = `(${totalCount}) Praćenje investicijskih projekata`;
 
   // Dashboard — svi statusi uključujući izrada_pd i ishodjenje
-  const rokKrit = filtered.filter(p => rokStatus(p) === 'kritican').length;
+  // Probijeni rokovi (bez završenih i obustavljenih) — odvojeno kapitalni / naši projekti
+  const rokKritKap = projects.filter(p =>  p.kapitalni && jeProbioRok(p)).length;
+  const rokKritGu  = projects.filter(p => !p.kapitalni && jeProbioRok(p)).length;
   document.getElementById('dashboard').innerHTML = `
     <div class="dash-card"><div class="dash-label">Ukupno</div><div class="dash-value">${projects.filter(p => !p.archived).length}</div><div class="dash-sub">aktivnih projekata</div></div>
     <div class="dash-card"><div class="dash-label">Aktivni radovi</div><div class="dash-value">${counts.aktivan}</div><div class="dash-sub">radovi u tijeku</div></div>
@@ -3336,7 +3552,8 @@ function render() {
     ${counts.odustajanje ? `<div class="dash-card dash-clickable" onclick="setFilter('odustajanje')"><div class="dash-label">Obustavljeni</div><div class="dash-value" style="color:#cbd5e1">${counts.odustajanje}</div><div class="dash-sub">obustavljeni projekti</div></div>` : ''}
     ${counts.ostalo ? `<div class="dash-card dash-clickable" onclick="setFilter('ostalo')"><div class="dash-label">Ostalo</div><div class="dash-value" style="color:#d8b4fe">${counts.ostalo}</div><div class="dash-sub">slobodni status</div></div>` : ''}
     ${counts.problem ? `<div class="dash-card dash-danger"><div class="dash-label">Problem / Kašnjenje</div><div class="dash-value">${counts.problem}</div><div class="dash-sub">zahtijeva pažnju</div></div>` : ''}
-    ${rokKrit ? `<div class="dash-card dash-danger dash-clickable" onclick="setFilter('rok_istekao')"><div class="dash-label">Rok istekao</div><div class="dash-value">${rokKrit}</div><div class="dash-sub">klikni za prikaz ↓</div></div>` : ''}
+    ${rokKritKap ? `<div class="dash-card dash-danger dash-clickable" onclick="setFilter('rok_istekao_kap')"><div class="dash-label">Rok istekao – kapitalni</div><div class="dash-value">${rokKritKap}</div><div class="dash-sub">klikni za prikaz ↓</div></div>` : ''}
+    ${rokKritGu ? `<div class="dash-card dash-danger dash-clickable" onclick="setFilter('rok_istekao_gu')"><div class="dash-label">Rok istekao – naši projekti</div><div class="dash-value">${rokKritGu}</div><div class="dash-sub">klikni za prikaz ↓</div></div>` : ''}
   `;
 
   if (filtered.length === 0) {
@@ -4962,18 +5179,7 @@ function renderDinAccPreview(p, orgs) {
   </div>
   <div id="dcp-body" style="flex:1;overflow-y:auto;padding:14px"></div>
 </div>
-<div id="login-screen" style="display: flex; position: fixed; inset: 0px; background: rgba(10, 20, 40, 0.97); z-index: 9999; align-items: center; justify-content: center; flex-direction: column;">
-  <div style="background:white;border-radius:16px;padding:36px 40px;max-width:360px;width:90%;text-align:center;box-shadow:0 24px 64px rgba(0,0,0,0.3)">
-    <div style="font-size:11px;font-weight:600;letter-spacing:.1em;color:#6b7a96;text-transform:uppercase;margin-bottom:4px">Grad Zagreb · GUSZBOI</div>
-    <div style="font-size:16px;font-weight:700;color:#1a2b4a;margin-bottom:4px">Praćenje investicijskih projekata</div>
-    <div style="font-size:12px;color:#6b7a96;margin-bottom:24px">Upiši svoje ime za nastavak</div>
-    <input id="login-name-inp" type="text" placeholder="Ime i prezime" maxlength="40" style="width:100%;padding:10px 14px;border:1.5px solid #dce3ef;border-radius:8px;font-size:14px;box-sizing:border-box;margin-bottom:12px;outline:none" onkeydown="if(event.key==='Enter')document.getElementById('login-pass-inp').focus()">
-    <input id="login-pass-inp" type="password" placeholder="Lozinka za unos (prazno = samo pregled)" style="width:100%;padding:10px 14px;border:1.5px solid #dce3ef;border-radius:8px;font-size:14px;box-sizing:border-box;margin-bottom:12px;outline:none" onkeydown="if(event.key==='Enter')submitLoginPrac()">
-    <button onclick="submitLoginPrac()" style="width:100%;padding:11px;background:#1a4a8a;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer">
-      Prijava →
-    </button>
-  </div>
-</div>
+
 <script>
 function showLoginScreenPrac() {
   var ls = document.getElementById('login-screen');
@@ -5185,4 +5391,15 @@ window.addEventListener('DOMContentLoaded', async function() {
 });
 </script>
 </div></div><div id="pregled-overlay"><div id="pregled-modal"><div class="pa"><button class="pb" style="background:#f0f0f0;color:#333" onclick="zatvoriPregled()">✕ Zatvori</button><button class="pb" style="background:#1a4ea8;color:#fff" onclick="ispisModalPDF()">🖨 Ispiši PDF</button></div><div id="pregled-sadrzaj"></div></div></div>
-</body></html>
+<div id="login-screen" style="display: none; position: fixed; inset: 0px; background: rgba(10, 20, 40, 0.97); z-index: 9999; align-items: center; justify-content: center; flex-direction: column;">
+  <div style="background:white;border-radius:16px;padding:36px 40px;max-width:360px;width:90%;text-align:center;box-shadow:0 24px 64px rgba(0,0,0,0.3)">
+    <div style="font-size:11px;font-weight:600;letter-spacing:.1em;color:#6b7a96;text-transform:uppercase;margin-bottom:4px">Grad Zagreb · GUSZBOI</div>
+    <div style="font-size:16px;font-weight:700;color:#1a2b4a;margin-bottom:4px">Praćenje investicijskih projekata</div>
+    <div style="font-size:12px;color:#6b7a96;margin-bottom:24px">Upiši svoje ime za nastavak</div>
+    <input id="login-name-inp" type="text" placeholder="Ime i prezime" maxlength="40" style="width:100%;padding:10px 14px;border:1.5px solid #dce3ef;border-radius:8px;font-size:14px;box-sizing:border-box;margin-bottom:12px;outline:none" onkeydown="if(event.key==='Enter')document.getElementById('login-pass-inp').focus()">
+    <input id="login-pass-inp" type="password" placeholder="Lozinka za unos (prazno = samo pregled)" style="width:100%;padding:10px 14px;border:1.5px solid #dce3ef;border-radius:8px;font-size:14px;box-sizing:border-box;margin-bottom:12px;outline:none" onkeydown="if(event.key==='Enter')submitLoginPrac()">
+    <button onclick="submitLoginPrac()" style="width:100%;padding:11px;background:#1a4a8a;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer">
+      Prijava →
+    </button>
+  </div>
+</div></body></html>
